@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sistema de Senhas - Junta Médica</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="topbar" aria-label="Cabeçalho do sistema">
+        <div class="brand-area">
+          <p class="eyebrow">Junta Médica de Perícia</p>
+          <h1>Sistema de Senhas</h1>
+        </div>
+
+        <div class="topbar-actions">
+          <nav class="tabs" aria-label="Setores">
+            <button class="tab-button active" type="button" data-view="cadastro">Setor de Cadastro</button>
+            <button class="tab-button" type="button" data-view="pericia">Setor de Perícia</button>
+          </nav>
+
+          <div class="today-box">
+            <span>Hoje</span>
+            <strong id="todayLabel">--/--/----</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="view active" id="cadastroView" aria-labelledby="cadastroTitle">
+        <div class="workspace">
+          <aside class="panel control-panel">
+            <h2 id="cadastroTitle">Cadastro</h2>
+            <form id="ticketForm" class="stack">
+              <label for="personName">Nome do servidor</label>
+              <input id="personName" name="personName" type="text" autocomplete="off" placeholder="Digite o nome completo" required>
+              <button class="primary-button" type="submit">Registrar</button>
+            </form>
+
+            <div class="divider"></div>
+
+            <form id="passwordForm" class="stack">
+              <label for="nextNumber">Alterar próxima senha</label>
+              <div class="inline-form">
+                <input id="nextNumber" name="nextNumber" type="number" min="1" step="1" required>
+                <button class="secondary-button" type="submit">Salvar</button>
+              </div>
+              <p class="hint">Use para continuar no dia seguinte a partir da senha desejada.</p>
+            </form>
+
+            <div class="divider"></div>
+
+            <button class="danger-button" id="clearDayButton" type="button">Limpar filas do dia</button>
+          </aside>
+
+          <section class="panel list-panel" aria-label="Fila do cadastro">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Ordem de chegada</p>
+                <h2>Servidores cadastrados</h2>
+              </div>
+              <strong class="counter" id="cadastroCount">0</strong>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Senha</th>
+                    <th>Servidor</th>
+                    <th>Chegada</th>
+                    <th>Situação</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="cadastroTable"></tbody>
+              </table>
+              <p class="empty-message" id="cadastroEmpty">Nenhum servidor cadastrado ainda.</p>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="periciaView" aria-labelledby="periciaTitle">
+        <section class="panel list-panel full-panel" aria-label="Fila da perícia">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Recebidos do cadastro</p>
+              <h2 id="periciaTitle">Fila do setor de perícia</h2>
+            </div>
+            <strong class="counter" id="periciaCount">0</strong>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Senha</th>
+                  <th>Servidor</th>
+                  <th>Chegada</th>
+                  <th>Enviado para perícia</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="periciaTable"></tbody>
+            </table>
+            <p class="empty-message" id="periciaEmpty">Nenhum servidor enviado para perícia.</p>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <template id="cadastroRowTemplate">
+      <tr>
+        <td data-label="Senha" class="ticket-cell"></td>
+        <td data-label="Servidor" class="name-cell"></td>
+        <td data-label="Chegada" class="arrival-cell"></td>
+        <td data-label="Situação" class="status-cell"></td>
+        <td data-label="Ações" class="actions-cell"></td>
+      </tr>
+    </template>
+
+    <template id="periciaRowTemplate">
+      <tr>
+        <td data-label="Senha" class="ticket-cell"></td>
+        <td data-label="Servidor" class="name-cell"></td>
+        <td data-label="Chegada" class="arrival-cell"></td>
+        <td data-label="Enviado" class="sent-cell"></td>
+        <td data-label="Ações" class="actions-cell"></td>
+      </tr>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
