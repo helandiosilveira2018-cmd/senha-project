@@ -31,7 +31,8 @@ body {
 }
 
 button,
-input {
+input,
+select {
   font: inherit;
 }
 
@@ -40,7 +41,7 @@ button {
 }
 
 .app-shell {
-  width: min(1220px, calc(100% - 32px));
+  width: min(1120px, calc(100% - 32px));
   margin: 0 auto;
   padding: 24px 0 32px;
 }
@@ -155,7 +156,7 @@ h2 {
 
 .workspace {
   display: grid;
-  grid-template-columns: 340px 1fr;
+  grid-template-columns: 320px 1fr;
   gap: 18px;
 }
 
@@ -185,7 +186,8 @@ label {
   font-weight: 700;
 }
 
-input {
+input,
+select {
   width: 100%;
   min-height: 48px;
   border: 1px solid var(--line);
@@ -195,7 +197,12 @@ input {
   background: var(--surface-soft);
 }
 
-input:focus {
+select {
+  cursor: pointer;
+}
+
+input:focus,
+select:focus {
   outline: 3px solid rgba(15, 118, 110, 0.18);
   border-color: var(--primary);
 }
@@ -313,7 +320,7 @@ table {
 
 th,
 td {
-  padding: 14px 12px;
+  padding: 12px 10px;
   border-bottom: 1px solid var(--line);
   text-align: left;
   vertical-align: middle;
@@ -336,24 +343,35 @@ tbody tr:last-child td {
 }
 
 .ticket-cell {
-  width: 92px;
+  width: 82px;
   font-weight: 800;
   color: var(--primary-dark);
 }
 
 .name-cell {
-  min-width: 220px;
+  min-width: 170px;
   font-weight: 700;
 }
 
+.service-cell {
+  min-width: 135px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.arrival-cell,
+.status-cell {
+  width: 92px;
+}
+
 .actions-cell {
-  width: 230px;
+  width: 178px;
 }
 
 .action-group {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
 }
 
 .badge {
@@ -387,7 +405,7 @@ tbody tr:last-child td {
 
 @media (max-width: 820px) {
   .app-shell {
-    width: min(100% - 20px, 1180px);
+    width: min(100% - 20px, 1120px);
     padding: 12px 0;
   }
 
@@ -453,6 +471,8 @@ tbody tr:last-child td {
   }
 
   .actions-cell,
+  .arrival-cell,
+  .status-cell,
   .ticket-cell {
     width: auto;
   }

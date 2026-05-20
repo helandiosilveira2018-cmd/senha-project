@@ -8,8 +8,9 @@ Abra o arquivo `index.html` no navegador.
 
 ## Fluxo
 
-- O setor de cadastro informa o nome do servidor e clica em `Registrar`.
+- O setor de cadastro informa o nome do servidor, escolhe o tipo de atendimento e clica em `Registrar`.
 - O sistema grava a senha, data e hora de chegada.
+- Os tipos de atendimento disponíveis são: licença médica, readaptação, admissional e redução de carga horária.
 - A lista do cadastro fica em ordem de chegada.
 - Ao registrar, o servidor ja aparece na fila do setor de pericia.
 - O setor de pericia tambem ve a fila em ordem de chegada.

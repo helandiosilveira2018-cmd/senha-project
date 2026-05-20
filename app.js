@@ -13,6 +13,7 @@ const elements = {
   views: document.querySelectorAll(".view"),
   ticketForm: document.querySelector("#ticketForm"),
   personName: document.querySelector("#personName"),
+  serviceType: document.querySelector("#serviceType"),
   passwordForm: document.querySelector("#passwordForm"),
   nextNumber: document.querySelector("#nextNumber"),
   clearDayButton: document.querySelector("#clearDayButton"),
@@ -40,9 +41,15 @@ function setup() {
   elements.ticketForm.addEventListener("submit", (event) => {
     event.preventDefault();
     const name = elements.personName.value.trim();
+    const serviceType = elements.serviceType.value;
 
     if (!name) {
       elements.personName.focus();
+      return;
+    }
+
+    if (!serviceType) {
+      elements.serviceType.focus();
       return;
     }
 
@@ -52,12 +59,14 @@ function setup() {
       id: crypto.randomUUID(),
       number: state.nextNumber,
       name,
+      serviceType,
       arrivedAt: now.toISOString(),
       sentToPericiaAt: now.toISOString()
     });
 
     state.nextNumber += 1;
     elements.personName.value = "";
+    elements.serviceType.value = "";
     elements.personName.focus();
     persistAndRender();
   });
@@ -119,9 +128,10 @@ function renderCadastro() {
     const row = elements.cadastroRowTemplate.content.firstElementChild.cloneNode(true);
     row.querySelector(".ticket-cell").textContent = formatTicket(ticket.number);
     row.querySelector(".name-cell").textContent = ticket.name;
-    row.querySelector(".arrival-cell").textContent = formatDateTime(ticket.arrivedAt);
-    row.querySelector(".status-cell").append(createStatusBadge(ticket));
+    row.querySelector(".service-cell").textContent = formatServiceType(ticket.serviceType);
+    row.querySelector(".arrival-cell").textContent = formatTime(ticket.arrivedAt);
     row.querySelector(".actions-cell").append(createCadastroActions(ticket));
+    row.querySelector(".status-cell").append(createStatusBadge(ticket));
     elements.cadastroTable.append(row);
   });
 }
@@ -137,8 +147,8 @@ function renderPericia() {
     const row = elements.periciaRowTemplate.content.firstElementChild.cloneNode(true);
     row.querySelector(".ticket-cell").textContent = formatTicket(ticket.number);
     row.querySelector(".name-cell").textContent = ticket.name;
-    row.querySelector(".arrival-cell").textContent = formatDateTime(ticket.arrivedAt);
-    row.querySelector(".sent-cell").textContent = formatTime(ticket.sentToPericiaAt);
+    row.querySelector(".service-cell").textContent = formatServiceType(ticket.serviceType);
+    row.querySelector(".arrival-cell").textContent = formatTime(ticket.arrivedAt);
     row.querySelector(".actions-cell").append(createPericiaActions(ticket));
     elements.periciaTable.append(row);
   });
@@ -206,6 +216,10 @@ function editTicket(ticket) {
   persistAndRender();
 }
 
+function formatServiceType(serviceType) {
+  return serviceType || "Não informado";
+}
+
 function removeTicket(ticket) {
   const confirmed = confirm(`Remover ${formatTicket(ticket.number)} - ${ticket.name}?`);
   if (!confirmed) {
@@ -248,10 +262,6 @@ function byArrival(first, second) {
 
 function formatTicket(number) {
   return `Senha ${String(number).padStart(3, "0")}`;
-}
-
-function formatDateTime(value) {
-  return `${formatDate(value)} às ${formatTime(value)}`;
 }
 
 function formatDate(value) {

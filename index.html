@@ -34,6 +34,16 @@
             <form id="ticketForm" class="stack">
               <label for="personName">Nome do servidor</label>
               <input id="personName" name="personName" type="text" autocomplete="off" placeholder="Digite o nome completo" required>
+
+              <label for="serviceType">Tipo de atendimento</label>
+              <select id="serviceType" name="serviceType" required>
+                <option value="">Selecione o atendimento</option>
+                <option value="Licença médica">Licença médica</option>
+                <option value="Readaptação">Readaptação</option>
+                <option value="Admissional">Admissional</option>
+                <option value="Redução de carga horária">Redução de carga horária</option>
+              </select>
+
               <button class="primary-button" type="submit">Registrar</button>
             </form>
 
@@ -67,9 +77,10 @@
                   <tr>
                     <th>Senha</th>
                     <th>Servidor</th>
+                    <th>Tipo</th>
                     <th>Chegada</th>
-                    <th>Situação</th>
                     <th>Ações</th>
+                    <th>Situação</th>
                   </tr>
                 </thead>
                 <tbody id="cadastroTable"></tbody>
@@ -95,8 +106,8 @@
                 <tr>
                   <th>Senha</th>
                   <th>Servidor</th>
+                  <th>Tipo</th>
                   <th>Chegada</th>
-                  <th>Enviado para perícia</th>
                   <th>Ações</th>
                 </tr>
               </thead>
@@ -112,9 +123,10 @@
       <tr>
         <td data-label="Senha" class="ticket-cell"></td>
         <td data-label="Servidor" class="name-cell"></td>
+        <td data-label="Tipo" class="service-cell"></td>
         <td data-label="Chegada" class="arrival-cell"></td>
-        <td data-label="Situação" class="status-cell"></td>
         <td data-label="Ações" class="actions-cell"></td>
+        <td data-label="Situação" class="status-cell"></td>
       </tr>
     </template>
 
@@ -122,8 +134,8 @@
       <tr>
         <td data-label="Senha" class="ticket-cell"></td>
         <td data-label="Servidor" class="name-cell"></td>
+        <td data-label="Tipo" class="service-cell"></td>
         <td data-label="Chegada" class="arrival-cell"></td>
-        <td data-label="Enviado" class="sent-cell"></td>
         <td data-label="Ações" class="actions-cell"></td>
       </tr>
     </template>
